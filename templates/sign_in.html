@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>内部系统 · Internal System</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 24px; background: #0f1420; color: #e8ecf4;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, sans-serif;
+    }
+    .card {
+      width: 100%; max-width: 440px; padding: 40px 32px; text-align: center;
+      background: #171e2e; border: 1px solid #263149; border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block; margin-bottom: 20px; padding: 4px 12px; border-radius: 999px;
+      background: #2a3350; color: #9fb4ff; font-size: 12px; letter-spacing: 0.06em;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; font-weight: 600; }
+    .sub { margin: 0 0 24px; color: #8b97b1; font-size: 14px; }
+    p { margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: #c3cce0; }
+    .en { color: #8b97b1; font-size: 13px; }
+    form { margin-top: 28px; }
+    button {
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 12px 20px; border: 0; border-radius: 10px; cursor: pointer;
+      background: #ffffff; color: #1f2937; font-size: 15px; font-weight: 600;
+    }
+    button:hover { background: #eef2ff; }
+    button:focus-visible { outline: 3px solid #7c9cff; outline-offset: 2px; }
+    button svg { width: 18px; height: 18px; flex: none; }
+    .note { margin-top: 18px; font-size: 12px; color: #6f7b96; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">INTERNAL · 仅限内部</span>
+    <h1>内部系统</h1>
+    <div class="sub">Internal System</div>
+    <p>这是内部系统，仅限授权人员访问。<br>访问前需要使用已授权的 Gmail 账号完成身份验证。</p>
+    <p class="en">This is an internal system for authorized staff only.<br>Please authenticate with your authorized Gmail account to continue.</p>
+    <form method="GET" action="{{.ProxyPrefix}}/start">
+      <input type="hidden" name="rd" value="{{.Redirect}}">
+      <button type="submit">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        使用 Google 账号登录 · Sign in with Google
+      </button>
+    </form>
+    <div class="note">未获授权的账号将无法访问 · Unauthorized accounts will be denied</div>
+  </main>
+</body>
+</html>
